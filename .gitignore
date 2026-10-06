@@ -1,1 +1,27 @@
-graphify-out/**
+# Dependencies
+.env
+jspm_packages/
+web_modules/
+
+# Python
+*.pyc
+*.pyo
+__pycache__/
+
+.venv/
+
+.pytest_cache/
+
+# React/TS
+node_modules/
+dist/
+build/
+out/
+eslintcache
+*.local
+
+# Reports
+*.log
+
+# Other
+graphify-out/

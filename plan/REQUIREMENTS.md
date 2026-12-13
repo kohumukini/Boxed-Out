@@ -1,37 +1,28 @@
-# Requirements: Truck GeoMapper & Compliance Copilot
+# Requirements: Truck GeoMapper
 
-## 1. Project Vision & Target Persona
+## 1. Vision
 
-- **Primary User:** An independent commercial truck driver.
-- **Scope Progression:**
-  - **MVP:** A targeted student project focused on a single driver interface.
-  - **Post-MVP / Upgrade:** Expansion into a multi-user, fleet-level management and dispatch control system.
+- **User:** a single independent commercial truck driver.
+- **Delivery:** developed locally first, deployed afterwards.
 
-## 2. Core Functional Requirements (MVP Must-Haves)
+## 2. Data Coverage, Not Legal Compliance
 
-1. **Truck Specification Input:** The user can input and save vehicle physical dimensions and cargo traits (e.g., height, weight, length, width, hazardous material/propane status).
-2. **Natural Language Haul Description:** The user can enter a travel request in plain English (e.g., "Hauling a 14ft tall trailer with propane from Seattle to Portland").
-3. **Constraint-Based GPS & Routing:** The system calculates a route using an external routing service, cross-referencing path nodes against physical limits and vector-embedded state DOT regulations.
-4. **Active Alerts & Hazard Warnings:** The system highlights route vulnerabilities (e.g., low bridge clearances, weight restrictions, hazmat bans) along the path.
-5. **Interactive Map & Rerouting Feedback:** The user views the path on an interactive map alongside compliance breakdowns and RAG-retrieved regulatory guidance.
+Public data updates too slowly to prove a route is legal (bridge inspections are on a 24-month cycle, and law changes cannot be tracked). Therefore:
 
-## 3. Advanced Retrieval & AI Efficiency Requirements (Later Development)
+- The system never claims a route is legal or compliant.
+- Results state that they are based on retrieved data, with its source and retrieval date.
+- "No restrictions found" means none in the retrieved data. Verification stays with the driver.
+- **Open:** whether to store the regulation texts themselves, so a result can point to the exact text used.
 
-1. **LLM Gate for Cost Control:** The system should decide whether a query requires a full Groq synthesis or can be resolved through cached results, direct routing logic, or a retrieval-only response. The system should store reasoning for such a decision as well.
-2. **Re-ranking Layer:** The top retrieved regulatory chunks should be reordered before being sent to the LLM so only the most relevant evidence is considered.
-3. **Hybrid Search Support:** The retrieval system should support a combination of semantic search and lexical filtering/keyword matching when legal language or exact document references require it.
-4. **Retrieval Quality Monitoring:** The application should measure and log retrieval relevance, latency, and token usage so tuning decisions are grounded in actual behavior.
+## 3. MVP Requirements
 
-## 4. Analytics & Reporting Requirements (Later Development)
+1. **Truck specifications:** enter and save height, weight, length, width and hazmat status.
+2. **Haul description:** plain English, e.g. "Hauling a 14ft tall trailer with propane from Seattle to Portland".
+3. **Routing:** calculate a route with an external service and check it against the truck's limits and retrieved state DOT regulations.
+4. **Alerts:** highlight reported restrictions along the route (low clearances, weight limits, hazmat bans).
+5. **Map:** show the route on an interactive map with the alerts and the retrieved regulation text.
 
-1. **Route & Compliance Statistics:** The product should be able to summarize alert counts, route patterns, and legal risk trends across repeated user queries.
-2. **Dashboard Visualizations:** Charts and summary cards should allow users or operators to inspect route outcomes, alert types, and system performance over time.
-3. **Flexible Scope:** The charting system should remain lightweight and modular because the exact analytics shape may evolve during product discovery.
+## 4. Constraints
 
-## 5. Non-Functional Requirements & Constraints
-
-- **Hosting & Infrastructure:** Must operate within cloud free-tier limits (Render, Vercel, Supabase) for the MVP demo phase.
-- **Architecture:** Modular monolith designed with clean boundaries to allow future microservice extraction.
-- **Compute Offloading:** Heavy processing (such as vector embedding generation via sentence transformers) must be handled offline or via lightweight APIs to prevent memory exhaustion on free-tier servers.
-- **Cost-Aware AI Design:** LLM and retrieval costs must be controlled through caching, gating, and selective reranking to prevent runaway API usage.
-- **Extensibility:** The retrieval and analytics layers should be designed so additional search techniques or chart types can be added without redesigning the full product.
+- **Cost:** keep LLM and embedding usage within free or low-cost tiers.
+- **Scope:** build only what the current step needs (YAGNI).

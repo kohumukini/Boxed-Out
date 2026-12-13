@@ -1,40 +1,33 @@
-# System Architecture: Truck GeoMapper & Compliance Copilot
+# Architecture: Truck GeoMapper
 
-## 1. Architectural Pattern & Philosophy
+Describes only what is needed now. Add to it when a piece is built.
 
-- **Modular Monolith:** FastAPI backend structured into clean domain modules for future microservice extraction.
-- **Fail-Hard Error Handling:** The system fails explicitly and immediately on critical errors (e.g., API failures, invalid payloads, database timeouts), returning structured, descriptive error messages to the client rather than hiding failures.
-- **Progressive AI Optimization:** The retrieval stack is designed to evolve from a simple semantic search pattern to a gated, reranked, and optionally hybrid search pipeline without changing the core domain model.
+## Shape
 
-## 2. Request Lifecycle & Data Flow
+```
+frontend/ (React + Leaflet)
+    │ REST
+backend/  (FastAPI)
+    ├── routes/    HTTP endpoints, thin
+    ├── services/  business logic and external APIs
+    ├── models/    SQLAlchemy models
+    ├── core/      logging, config, exceptions
+    └── tests/
+    │ synchronous SQLAlchemy
+PostgreSQL + pgvector (local)
+```
 
-1. **User Action:** User inputs truck specifications and natural language haul description, then submits.
-2. **Cache Check:** Backend checks the response cache for a matching query fingerprint.
-   - *If cached:* Instantly bypasses external calls and returns cached payload.
-   - *If cache miss:* Proceeds to full processing.
-3. **Intent & Risk Gate:** A lightweight classification layer determines whether the request needs full LLM synthesis, a retrieval-only response, or a direct safe-path answer.
-   - This reduces unnecessary Groq API usage for trivial or cached requests.
-4. **Retrieval & Ranking:**
-   - Queries Supabase (`pgvector`) for relevant state DOT regulations and metadata filters.
-   - Performs either vector-only, lexical, or hybrid retrieval depending on the query type.
-   - Applies a reranking model to reorder the retrieved document chunks by relevance before synthesis.
-5. **Routing & Constraint Validation:**
-   - Fetches base path geometry from an external routing API.
-   - Cross-references route data against truck constraints and policy-relevant RAG chunks.
-6. **Response Assembly:**
-   - Compose a structured route summary, compliance alerts, and briefing text.
-   - Cache the result for future repeats and analytics tracking.
-7. **Frontend Rendering:** React client updates state, renders the interactive Leaflet map, and displays route compliance alerts, retrieval summaries, and dashboard metrics.
+Folders are created when they get their first file.
 
-## 3. Retrieval & Reranking Layer
+## Request Flow
 
-- **Primary Retrieval:** Semantic similarity over `pgvector` document chunks with metadata filters (state, route type, hazmat, vehicle class, etc.).
-- **Optional Hybrid Search:** Combine vector retrieval with keyword / lexical search for edge cases where wording is highly specific or legal language is exact.
-- **Re-ranking:** After initial retrieval, pass the top candidate chunks through a reranker to improve ordering and reduce context noise sent to the LLM.
-- **LLM Gate:** Only call Groq for final synthesis when the query exceeds a threshold of relevance, novelty, or risk. Lower-risk requests can be answered by filtered retrieval results or a stored template.
+1. The user submits truck specs and a haul description.
+2. The backend gets route geometry from an external routing API.
+3. It checks the route against recorded restrictions and retrieved regulation text.
+4. An LLM writes a short briefing from those results.
+5. The frontend shows the route, the alerts and the briefing.
 
-## 4. Analytics & Observability
+## Principles
 
-- **Usage Metrics:** Track request volume, latency, cache hit rate, retrieval quality, and compliance alert frequency.
-- **Charts & Dashboard:** Recharts or similar charting tools can be used to display route statistics, alert distributions, and system-level health metrics.
-- **Operational Safety:** Monitor LLM usage cost and retrieval quality so the system stays within free-tier or low-cost constraints.
+- **Fail hard:** errors surface immediately as descriptive, structured responses.
+- **Data coverage, not legal compliance:** every result is limited to the data retrieved, and says so.

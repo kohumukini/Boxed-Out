@@ -1,0 +1,9 @@
+[project]
+name = "boxed-out"
+version = "0.1.0"
+description = "Boxed Out backend API"
+authors = [
+    { name = "kohumukini", email = "kealii.ohumukini@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []

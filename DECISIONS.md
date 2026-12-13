@@ -20,6 +20,73 @@ Decisions made when building Boxed Out, newest first. Each record contains what 
 
 -->
 
+## 2026-12-13 — Iterative Planning (YAGNI)
+
+* **Status:** Active
+* **Context:** Planning the whole project in detail up front is unreliable.
+* **Decision:** Plan iteratively with a project roadmap (`ROADMAP.md`) and a current-step file (`CURRENT.md`).
+* **Rejected:** A single detailed up-front plan
+* **Trade-offs / Cost:** Later design choices stay open and may cause rework
+
+<!--
+    DECISION 
+    RECORD
+    SPLITTER
+-->
+
+## 2026-12-13 — Sibling `backend/` and `frontend/`
+
+* **Status:** Active
+* **Context:** The project has two applications in different languages.
+* **Decision:** Keep `backend/` and `frontend/` as sibling directories.
+* **Rejected:** A shared `src/` directory
+* **Trade-offs / Cost:** Separate dependency and tooling setup for each
+
+<!--
+    DECISION 
+    RECORD
+    SPLITTER
+-->
+
+## 2026-12-13 — Single User
+
+* **Status:** Active
+* **Context:** The MVP serves one driver.
+* **Decision:** Build for a single user only.
+* **Rejected:** Multi-user, fleet-level management
+* **Trade-offs / Cost:** Adding users later would need schema and auth changes
+
+<!--
+    DECISION 
+    RECORD
+    SPLITTER
+-->
+
+## 2026-12-13 — Local PostgreSQL
+
+* **Status:** Active
+* **Context:** Development is local first, with deployment afterwards.
+* **Decision:** Run PostgreSQL with `pgvector` in the Dev Container.
+* **Rejected:** Supabase (cloud-hosted)
+* **Trade-offs / Cost:** A database host must be chosen and set up at deployment time
+
+<!--
+    DECISION 
+    RECORD
+    SPLITTER
+-->
+
+## 2026-12-12 — Isolate Dev Environment to Dev Container
+
+* **Status:** Active 
+* **Context:** First project built primarily with agentic coding tools (Claude Code) over hand-rolled code. Agents run bash commands that can directly impact the host.
+* **Decision:** Standardize development within a dedicated Docker Dev Container
+* **Rejected:** Using Agentic Coding within host environment
+* **Trade-offs / Cost:** 
+    * Initial setup & maintenance of `.devcontainer` config files
+    * Added overhead for image builds and container rebuilds on dependency change  
+
+
 ## 2026-12-04 — Learning Scope Drives Product Scope
 
 * **Status:** Active

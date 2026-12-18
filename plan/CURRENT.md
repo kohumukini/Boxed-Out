@@ -2,7 +2,7 @@
 
 One task at a time. A task is ticked only after its check passes. When the step is done, replace this file with the next step's tasks.
 
-- [ ] **Backend skeleton:** `uv` project in `backend/` with FastAPI and a health endpoint. The logger is already in `backend/core/`.
+- [x] **Backend skeleton:** `uv` project in `backend/` with FastAPI and a health endpoint. The logger is already in `backend/core/`.
   - Check: `curl localhost:8000/health` returns 200.
 - [ ] **Database connection:** synchronous SQLAlchemy to local Postgres, `pgvector` enabled.
   - Check: `SELECT extversion FROM pg_extension WHERE extname = 'vector';` returns a row.

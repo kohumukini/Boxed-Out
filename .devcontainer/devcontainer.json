@@ -1,9 +1,15 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/postgres
 {
 	"name": "Python 3 & PostgreSQL",
+	"remoteUser": "vscode",
 	"dockerComposeFile": "docker-compose.yml",
 	"service": "app",
+	"mounts": [
+	"source=claude-code-config,target=/home/vscode/.claude,type=volume"
+	],
+	"containerEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+	}, 
+	"postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.claude", 
 	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 	"features": {
 		"ghcr.io/devcontainers/features/node:1": {

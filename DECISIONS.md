@@ -20,6 +20,36 @@ Decisions made when building Boxed Out, newest first. Each record contains what 
 
 -->
 
+## 2026-12-18 — Defer AI and RAG Beyond the MVP
+
+* **Status:** Active
+* **Context:** The core product is truck specs, a route and restriction checks on a map. AI and retrieval add cost, external dependencies and complexity before that core works.
+* **Decision:** Defer natural language input, the LLM briefing, regulatory RAG, `pgvector`, retrieval quality work and analytics. The text stays in the plan documents as HTML comments, and [DEFER.md](DEFER.md) lists each item.
+* **Rejected:** Building RAG as Step 2; deleting the deferred text outright
+* **Trade-offs / Cost:**
+    * Results cover recorded restrictions only, with no regulation text
+    * Restoring a feature means re-planning it against the code as it exists then
+
+<!--
+    DECISION 
+    RECORD
+    SPLITTER
+-->
+
+## 2026-12-18 — Alembic for Migrations
+
+* **Status:** Active
+* **Context:** CURRENT.md asked whether to use a migration tool or create the tables directly.
+* **Decision:** Use Alembic for schema migrations.
+* **Rejected:** `Base.metadata.create_all()` with no migration history
+* **Trade-offs / Cost:** An extra tool and a migration step to learn now, in exchange for no schema rework when tables change later
+
+<!--
+    DECISION 
+    RECORD
+    SPLITTER
+-->
+
 ## 2026-12-13 — Iterative Planning (YAGNI)
 
 * **Status:** Active

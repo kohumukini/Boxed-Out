@@ -14,18 +14,20 @@ backend/  (FastAPI)
     ├── core/      logging, config, exceptions
     └── tests/
     │ synchronous SQLAlchemy
-PostgreSQL + pgvector (local)
+PostgreSQL (local)
 ```
 
 Folders are created when they get their first file.
 
 ## Request Flow
 
-1. The user submits truck specs and a haul description.
+1. The user submits truck specs<!-- Deferred (see DEFER.md): and a haul description -->.
 2. The backend gets route geometry from an external routing API.
-3. It checks the route against recorded restrictions and retrieved regulation text.
+3. It checks the route against recorded restrictions<!-- Deferred (see DEFER.md): and retrieved regulation text -->.
+<!-- Deferred (see DEFER.md): LLM briefing
 4. An LLM writes a short briefing from those results.
-5. The frontend shows the route, the alerts and the briefing.
+-->
+5. The frontend shows the route and the alerts<!-- Deferred (see DEFER.md): and the briefing -->.
 
 ## Principles
 
